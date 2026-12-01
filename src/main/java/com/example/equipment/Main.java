@@ -39,8 +39,16 @@ public class Main {
 
                     equipment.id = nextId++;
 
-                    System.out.print("Enter equipment name: ");
-                    equipment.name = scanner.nextLine();
+                    String name;
+                    do {
+                        System.out.print("Enter equipment name: ");
+                        name = scanner.nextLine().trim();
+
+                        if (name.isEmpty()) {
+                            System.out.println("The name cannot be empty.");
+                        }
+                    } while (name.isEmpty());
+                    equipment.name = name;
 
                     System.out.print("Enter category: ");
                     equipment.category = scanner.nextLine();
